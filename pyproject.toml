@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-traffic-anomaly-detection"
+version = "0.1.0"
+description = "CNN-based network traffic anomaly detector with prediction QA automation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "joblib>=1.3",
+  "tensorflow>=2.16; python_version < '3.13'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+ntad-train = "net_traffic_anomaly.cli:train_main"
+ntad-checks = "net_traffic_anomaly.cli:checks_main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
